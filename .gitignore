@@ -8,3 +8,14 @@ target/
 .DS_Store
 Thumbs.db
 *.log
+
+# Generated OS metadata, Python bytecode and HTML reports
+._*
+__MACOSX/
+Desktop.ini
+desktop.ini
+__pycache__/
+*.pyc
+*.pyo
+htmlcov/
+playwright-report/
