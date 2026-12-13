@@ -13,9 +13,12 @@ import java.util.concurrent.Executors;
 /**
  * Punto de entrada del laboratorio Java 21 de BELENTANI.
  *
+ * Identidad visual: rojo Belentani #ff3366, Duck Studio integration.
  * Demuestra: records, interfaces selladas, pattern matching exhaustivo,
  * switch de expresiones, texto en bloque, streams avanzados (groupingBy),
  * Optional y hilos virtuales (Project Loom).
+ * 
+ * @belentani-red #ff3366
  */
 public final class App {
 
