@@ -27,6 +27,18 @@ public final class App {
     }
 
     public static void main(String[] args) throws Exception {
+        if (args.length > 0 && args[0].equals("--gk-pcm")) {
+            if (args.length != 4) throw new IllegalArgumentException("--gk-pcm frames channels bits");
+            System.out.println(com.belentani.lab.genesis.GkMedia.pcmBytes(
+                Long.parseLong(args[1]),Integer.parseInt(args[2]),Integer.parseInt(args[3])));
+            return;
+        }
+        if (args.length > 0 && args[0].equals("--gk-texture")) {
+            if (args.length != 5) throw new IllegalArgumentException("--gk-texture width height bytesPerPixel mipmaps");
+            System.out.println(com.belentani.lab.genesis.GkMedia.textureBytes(
+                Integer.parseInt(args[1]),Integer.parseInt(args[2]),Integer.parseInt(args[3]),Boolean.parseBoolean(args[4])));
+            return;
+        }
         TareaService servicio = new TareaService();
 
         // Alta de tareas variadas: puntuales y recurrentes.
