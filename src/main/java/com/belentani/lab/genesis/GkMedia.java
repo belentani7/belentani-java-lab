@@ -34,6 +34,23 @@ public final class GkMedia {
             throw new IllegalArgumentException("Invalid PCM format");
         return Math.multiplyExact(Math.multiplyExact(frames, channels), bits / 8L);
     }
+    /** Exact block-compressed texture budget (BCn, ETC or ASTC block layouts). */
+    public static long blockTextureBytes(int width, int height, int blockWidth,
+            int blockHeight, int bytesPerBlock, boolean mipmaps) {
+        if (width <= 0 || height <= 0 || blockWidth <= 0 ||
+                blockHeight <= 0 || bytesPerBlock <= 0)
+            throw new IllegalArgumentException("Invalid compressed texture");
+        long total = 0;
+        for (;;) {
+            long columns = (width + (long) blockWidth - 1) / blockWidth;
+            long rows = (height + (long) blockHeight - 1) / blockHeight;
+            total = Math.addExact(total, Math.multiplyExact(
+                Math.multiplyExact(columns, rows), bytesPerBlock));
+            if (!mipmaps || (width == 1 && height == 1)) return total;
+            width = Math.max(1, width / 2);
+            height = Math.max(1, height / 2);
+        }
+    }
     public static long textureBytes(int width, int height, int bpp, boolean mipmaps) {
         if (width <= 0 || height <= 0 || bpp <= 0) throw new IllegalArgumentException("Invalid texture");
         long total = 0;
